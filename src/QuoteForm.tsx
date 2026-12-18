@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react'
 import {
-  AppWindow, Building2, Check, DoorOpen, Ellipsis, Lock, MapPin, PencilRuler, Phone, RectangleVertical, Ruler, ShieldCheck,
+  AppWindow, Building2, Check, DoorOpen, Ellipsis, Lock, MapPin, Phone, RectangleVertical, Ruler, ShieldCheck,
   ShowerHead, User, Wrench,
 } from 'lucide-react'
-import { Button, ConfigProvider, Form, Input } from 'antd'
-import { AMBIENTE_OPTIONS, PHONE_DISPLAY, PHONE_TEL, buildQuoteMessage, waLink, type QuoteValues } from './data'
+import { Button, ConfigProvider, Form, Input, Radio } from 'antd'
+import { AMBIENTE_OPTIONS, GLASS_OPTIONS, PHONE_DISPLAY, PHONE_TEL, buildQuoteMessage, waLink, type QuoteValues } from './data'
 import { Reveal, WhatsIcon } from './ui'
 
-const AMBIENTE_ICONS = [ShowerHead, AppWindow, DoorOpen, RectangleVertical, Building2, ShieldCheck, PencilRuler, Ellipsis]
+const AMBIENTE_ICONS = [ShowerHead, AppWindow, DoorOpen, RectangleVertical, Building2, Ellipsis]
 /** Rótulos curtos para os cartões; o valor completo continua indo na mensagem. */
-const AMBIENTE_LABELS = ['Box', 'Janela', 'Porta', 'Espelho', 'Fachada', 'Temperado', 'Projeto', 'Outro']
+const AMBIENTE_LABELS = ['Box', 'Janela', 'Porta', 'Espelho', 'Fachada', 'Outro']
+const GLASS_LABELS = ['Temperado', 'Comum', 'Não sei']
 
 const PERKS = [
   { icon: Ruler, text: 'Medição precisa antes de fabricar' },
@@ -19,7 +20,7 @@ const PERKS = [
 
 function AmbientePicker({ value, onChange }: { value?: string; onChange?: (v: string) => void }) {
   return (
-    <div role="radiogroup" aria-label="Serviço" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div role="radiogroup" aria-label="Serviço" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {AMBIENTE_OPTIONS.map((o, i) => {
         const Icon = AMBIENTE_ICONS[i] ?? Ellipsis
         const active = value === o
@@ -124,18 +125,21 @@ export default function Orcamento() {
                 <Form.Item name="ambiente" label={<FieldLabel n={1}>O que você precisa?</FieldLabel>} rules={[{ required: true, message: 'Escolha um serviço.' }]}>
                   <AmbientePicker />
                 </Form.Item>
+                <Form.Item name="vidro" label={<FieldLabel n={2} optional>Tipo de vidro</FieldLabel>}>
+                  <Radio.Group options={GLASS_OPTIONS.map((v, i) => ({ value: v, label: GLASS_LABELS[i] }))} className="flex flex-wrap items-center gap-x-6 gap-y-2.5 [&_.ant-radio-wrapper]:me-0 [&_.ant-radio-wrapper]:text-[15px] [&_.ant-radio-wrapper]:font-medium [&_.ant-radio-wrapper]:text-ink/80" />
+                </Form.Item>
                 <div className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
-                  <Form.Item name="nome" label={<FieldLabel n={2}>Seu nome</FieldLabel>} rules={[{ required: true, whitespace: true, message: 'Conte como podemos te chamar.' }]}>
+                  <Form.Item name="nome" label={<FieldLabel n={3}>Seu nome</FieldLabel>} rules={[{ required: true, whitespace: true, message: 'Conte como podemos te chamar.' }]}>
                     <Input autoComplete="name" prefix={<User className="mr-1 size-[18px] text-brass-dark" aria-hidden="true" />} placeholder="Ex.: Maria Silva" />
                   </Form.Item>
-                  <Form.Item name="bairro" label={<FieldLabel n={3}>Bairro</FieldLabel>} rules={[{ required: true, whitespace: true, message: 'Informe o bairro.' }]}>
+                  <Form.Item name="bairro" label={<FieldLabel n={4}>Bairro</FieldLabel>} rules={[{ required: true, whitespace: true, message: 'Informe o bairro.' }]}>
                     <Input autoComplete="address-level3" prefix={<MapPin className="mr-1 size-[18px] text-brass-dark" aria-hidden="true" />} placeholder="Ex.: Caçari" />
                   </Form.Item>
-                  <Form.Item name="medidas" label={<FieldLabel n={4} optional>Medidas</FieldLabel>} className="sm:col-span-2 lg:col-span-1">
+                  <Form.Item name="medidas" label={<FieldLabel n={5} optional>Medidas</FieldLabel>} className="sm:col-span-2 lg:col-span-1">
                     <Input prefix={<Ruler className="mr-1 size-[18px] text-brass-dark" aria-hidden="true" />} placeholder="Ex.: 1,20 × 1,90 m" />
                   </Form.Item>
                 </div>
-                <Form.Item name="mensagem" label={<FieldLabel n={5} optional>Conte sobre o projeto</FieldLabel>}>
+                <Form.Item name="mensagem" label={<FieldLabel n={6} optional>Conte sobre o projeto</FieldLabel>}>
                   <Input.TextArea autoSize={{ minRows: 1, maxRows: 6 }} placeholder="Ex.: box de correr com perfil preto, vidro incolor, banheiro de 1,20 m de largura." />
                 </Form.Item>
                 <div className="mt-1 flex flex-col-reverse items-center gap-3 sm:flex-row sm:justify-between">

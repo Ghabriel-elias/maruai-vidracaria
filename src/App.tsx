@@ -202,7 +202,7 @@ function Hero() {
               <Check className="size-4 text-brass-light" strokeWidth={3} aria-hidden="true" /> Orçamento sem compromisso
             </li>
             <li className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-brass-light" aria-hidden="true" /> Vidro temperado
+              <Wrench className="size-4 text-brass-light" aria-hidden="true" /> Instalação profissional
             </li>
             <li className="flex items-center gap-2">
               <MapPin className="size-4 text-brass-light" aria-hidden="true" /> {CITY}

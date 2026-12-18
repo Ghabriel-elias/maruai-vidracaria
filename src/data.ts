@@ -14,7 +14,7 @@ export function waLink(text: string = WA_GREETING) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
 }
 
-export type QuoteValues = { nome: string; ambiente: string; bairro: string; medidas?: string; mensagem?: string }
+export type QuoteValues = { nome: string; ambiente: string; vidro?: string; bairro: string; medidas?: string; mensagem?: string }
 
 /** Monta a mensagem do formulário de orçamento enviada pelo WhatsApp. */
 export function buildQuoteMessage(v: QuoteValues) {
@@ -24,6 +24,7 @@ export function buildQuoteMessage(v: QuoteValues) {
     '',
     `*Nome:* ${t(v.nome)}`,
     `*Serviço:* ${v.ambiente}`,
+    v.vidro ? `*Tipo de vidro:* ${v.vidro}` : null,
     t(v.medidas) ? `*Medidas aproximadas:* ${t(v.medidas)}` : null,
     `*Bairro:* ${t(v.bairro)}`,
     t(v.mensagem) ? `*Mensagem:* ${t(v.mensagem)}` : null,
@@ -96,7 +97,7 @@ export const AMBIENTES: { title: string; text: string; photo: string; category: 
   { title: 'Portas de vidro', text: 'Uma entrada mais elegante e iluminada, com vidro temperado e instalação profissional.', photo: 'porta-entrada', category: 'portas' },
 ]
 
-export const EXTRA_SERVICES = ['Espelhos', 'Fachadas', 'Vidro temperado', 'Projetos em vidro']
+export const EXTRA_SERVICES = ['Espelhos', 'Fachadas', 'Projetos em vidro']
 
 export const AMBIENTE_OPTIONS = [
   'Box para banheiro',
@@ -104,10 +105,11 @@ export const AMBIENTE_OPTIONS = [
   'Porta de vidro',
   'Espelho',
   'Fachada',
-  'Vidro temperado',
-  'Projeto em vidro',
-  'Outro',
+  'Outro projeto em vidro',
 ]
+
+/** Tipo de vidro (pergunta opcional do formulário). */
+export const GLASS_OPTIONS = ['Temperado', 'Comum', 'Não sei, quero ajuda para escolher']
 
 export const STEPS = [
   { title: 'Orçamento no WhatsApp', text: 'Você conta o que precisa e, se puder, manda fotos e medidas aproximadas do espaço.' },
